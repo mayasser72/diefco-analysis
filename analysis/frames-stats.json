@@ -1,0 +1,57 @@
+{
+  "frames_documented": 9967,
+  "total_mb": 3714.2,
+  "sections": 24,
+  "with_source": 8403,
+  "with_dimensions": 9936,
+  "top_sections": [
+    {
+      "section": "blocked28",
+      "frames": 2011
+    },
+    {
+      "section": "blocked-web",
+      "frames": 958
+    },
+    {
+      "section": "blocked",
+      "frames": 902
+    },
+    {
+      "section": "blocked20",
+      "frames": 898
+    },
+    {
+      "section": "deploy-linking-2",
+      "frames": 866
+    },
+    {
+      "section": "web-videos-2",
+      "frames": 670
+    },
+    {
+      "section": "attack/deploy-linking/seq",
+      "frames": 538
+    },
+    {
+      "section": "attack/combat-A",
+      "frames": 512
+    },
+    {
+      "section": "defense-identity-scan",
+      "frames": 449
+    },
+    {
+      "section": "attack/combat-C",
+      "frames": 410
+    },
+    {
+      "section": "animation",
+      "frames": 371
+    },
+    {
+      "section": "attack/combat-B",
+      "frames": 361
+    }
+  ]
+}
