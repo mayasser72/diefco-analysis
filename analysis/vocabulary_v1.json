@@ -1,0 +1,121 @@
+{
+ "vocabulary": "diefco frame analysis, temporal and motion facts",
+ "version": 1,
+ "rule": "exact strings. a fact key is used verbatim; no synonyms. scoping is by element_id and segment_id, never by a longer key name.",
+ "keys": [
+  {
+   "key": "temporal.dt_ms",
+   "type": "integer",
+   "unit": "ms",
+   "note": "gap to the previous frame of the same source. always >0; zero-gap pairs are rejected"
+  },
+  {
+   "key": "temporal.source_fps",
+   "type": "number",
+   "unit": "fps",
+   "note": "frame rate of the source video. required, never defaulted"
+  },
+  {
+   "key": "temporal.changed_frac",
+   "type": "number",
+   "unit": "ratio 0..1",
+   "note": "share of pixels whose luminance moved more than 20"
+  },
+  {
+   "key": "temporal.changed_bbox",
+   "type": "array<integer>",
+   "unit": "px [x0,y0,x1,y1]",
+   "note": "bounding box of the changed pixels, in source pixel space"
+  },
+  {
+   "key": "temporal.element.dx",
+   "type": "number",
+   "unit": "px",
+   "note": "horizontal displacement of one element, positive to the right"
+  },
+  {
+   "key": "temporal.element.dy",
+   "type": "number",
+   "unit": "px",
+   "note": "vertical displacement of one element, positive downwards"
+  },
+  {
+   "key": "temporal.element.speed_px_s",
+   "type": "number",
+   "unit": "px/s",
+   "note": "magnitude of (dx,dy) over dt. written ONLY when temporal.dt_ms < 1000, otherwise the key is absent, not null"
+  },
+  {
+   "key": "temporal.element.direction_deg",
+   "type": "number",
+   "unit": "degrees 0..359.9",
+   "note": "atan2(dy,dx), same condition as speed"
+  },
+  {
+   "key": "temporal.number.changed",
+   "type": "object {before,after}",
+   "unit": "string",
+   "note": "an OCR numeric token that differs between the two frames"
+  },
+  {
+   "key": "temporal.number.appeared",
+   "type": "string",
+   "unit": "text",
+   "note": "an OCR numeric token present in this frame and absent in the previous one"
+  },
+  {
+   "key": "temporal.number.disappeared",
+   "type": "string",
+   "unit": "text",
+   "note": "present in the previous frame, absent in this one"
+  },
+  {
+   "key": "run.frames",
+   "type": "integer",
+   "unit": "count",
+   "note": "frames in the motion run, >=2"
+  },
+  {
+   "key": "run.duration_ms",
+   "type": "integer",
+   "unit": "ms",
+   "note": "end_ts_ms minus start_ts_ms"
+  },
+  {
+   "key": "run.start_ts_ms",
+   "type": "integer",
+   "unit": "ms",
+   "note": "timestamp of the first frame of the run"
+  },
+  {
+   "key": "run.end_ts_ms",
+   "type": "integer",
+   "unit": "ms",
+   "note": "timestamp of the last frame of the run"
+  },
+  {
+   "key": "run.mean_changed_frac",
+   "type": "number",
+   "unit": "ratio 0..1",
+   "note": "mean of temporal.changed_frac across the run"
+  },
+  {
+   "key": "run.max_speed_px_s",
+   "type": "number",
+   "unit": "px/s",
+   "note": "maximum element speed inside the run, only where temporal.dt_ms < 1000"
+  },
+  {
+   "key": "run.source_fps",
+   "type": "number",
+   "unit": "fps",
+   "note": "carried on the run so a duration is never read without the rate"
+  }
+ ],
+ "absent_not_null": "a key that the evidence does not support is absent from the row. it is never written as null, and never as zero.",
+ "forbidden": [
+  "animation length in frames or ms derived from pairs with a median gap above one second",
+  "any speed computed where dt_ms >= 1000",
+  "any motion fact derived from a frame rate above the source's own rate"
+ ]
+}

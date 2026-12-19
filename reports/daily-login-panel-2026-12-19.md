@@ -66,3 +66,9 @@
 - `.edge-round-1`: `crane.svg` (ونش) عند `[1333,623,71,75]` — «١٢» اللي بتتشاف دي **رسمة الونش مش رقم**.
 - `.edge-round-2`: `hand.svg` (إيد) عند `[1333,703,71,75]`.
 - الاتنين `disabled` و`title="غير متاح"`، وبيختفوا في طور الهجوم بـ`.hud-attack .edge-round{display:none}`.
+
+## اللقطات
+
+- [daily-panel-live.png](assets/daily-panel-live.png) — اللوحة اليومية على الحيّة (بعد شيل شريط الشهر)
+- [daily-panel-month-band.png](assets/daily-panel-month-band.png) — حالة `main-Ik7Axinz.js` وفيها شريط الشهر (قبل شيله)
+- [daily-chests-live.png](assets/daily-chests-live.png) — الصف الصناديق: ٧ و١٤ فيهم توست محفور، ٢١ و٢٨ نضاف

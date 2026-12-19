@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "format": "JSONL. passes.jsonl has one row per frame per pass; frames.jsonl has one row per frame.",
+  "stop_rule": "per frame: floor 20 passes, no ceiling. Stop when a pass writes 0 new fact keys, or fewer than max(1, 0.25 * mean(new_facts of the previous passes)). Record passes and new_facts_by_pass on the frame row.",
+  "passes": [
+    {"id": "P00", "name": "meta", "question": "what file is this", "fields": ["w", "h", "mode", "bytes", "sha1_12"]},
+    {"id": "P01", "name": "color_stats", "question": "what are the global colour statistics", "fields": ["mean_rgb", "std_rgb", "mean_lum", "std_lum", "colorfulness"]},
+    {"id": "P02", "name": "palette16", "question": "what 16 colours cover the frame and in what share", "fields": ["palette16"]},
+    {"id": "P03", "name": "luma_hist", "question": "how is brightness distributed", "fields": ["hist32", "peak_bin", "dark_frac", "bright_frac", "mid_frac"]},
+    {"id": "P04", "name": "dark_regions", "question": "where are the dark UI panels", "fields": ["dark_bands", "dark_largest_rect", "dark_frac"]},
+    {"id": "P05", "name": "bright_regions", "question": "where are the bright blocks", "fields": ["bright_bands", "bright_largest_rect", "bright_frac"]},
+    {"id": "P06", "name": "saturated_blocks", "question": "where is each hue family concentrated", "fields": ["hue_coverage", "hue_bbox", "hue_count"]},
+    {"id": "P07", "name": "separators", "question": "where are the 1 to 3 px divider lines", "fields": ["h_sep_rows", "v_sep_cols"]},
+    {"id": "P08", "name": "row_bands", "question": "what horizontal content bands exist and at what pitch", "fields": ["row_bands", "band_count", "band_pitch"]},
+    {"id": "P09", "name": "column_bands", "question": "what vertical content columns exist", "fields": ["col_bands", "col_count"]},
+    {"id": "P10", "name": "hud_probe", "question": "which HUD zones are occupied", "fields": ["zone_top", "zone_bottom", "zone_left", "zone_right", "zone_centre"]},
+    {"id": "P11", "name": "bar_detect", "question": "are there progress bars, where, and how full", "fields": ["bars", "bar_count"]},
+    {"id": "P12", "name": "button_detect", "question": "where are button-like rounded rects", "fields": ["buttons", "button_count"]},
+    {"id": "P13", "name": "text_bands", "question": "where are text lines and how tall is the type", "fields": ["text_lines", "text_line_count", "median_text_height"]},
+    {"id": "P14", "name": "ocr_eng", "question": "what Latin text and numbers can be read", "fields": ["ocr_words", "ocr_numeric_tokens"]},
+    {"id": "P15", "name": "tiles_3x3", "question": "how does each third of the frame differ", "fields": ["tile3"]},
+    {"id": "P16", "name": "tiles_4x4", "question": "how does each sixteenth differ", "fields": ["tile4"]},
+    {"id": "P17", "name": "grid_8x5", "question": "what is the 8 by 5 occupancy grid", "fields": ["grid8x5"]},
+    {"id": "P18", "name": "blockiness", "question": "is this frame upscaled or native", "fields": ["blockiness", "upscale_likely"]},
+    {"id": "P19", "name": "margins", "question": "what letterbox or border margin exists", "fields": ["margin_top", "margin_bottom", "margin_left", "margin_right"]},
+    {"id": "P20+", "name": "region_deepen", "question": "what is inside the densest unscanned region, at 2x", "fields": ["region_id", "region_rect", "region_facts"], "repeat": "recursive until a pass adds no new fact key"}
+  ],
+  "deferred": [
+    {"id": "D01", "name": "temporal_diff_prev", "needs": "frames ordered by video and timestamp", "script": "diffpass.py"},
+    {"id": "D02", "name": "temporal_diff_next", "needs": "frames ordered by video and timestamp", "script": "diffpass.py"},
+    {"id": "D03", "name": "arabic_ocr", "blocked": "tesseract has only eng and osd language data here; Arabic reading stays visual"}
+  ]
+}
