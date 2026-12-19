@@ -16,3 +16,9 @@
 
 ## التسمية
 `<النوع>-<التاريخ>.md` — مثال: `state-audit-2026-12-19.md`
+
+## الفهارس الكبيرة
+
+- [FRAME-LIBRARY-INDEX.md](FRAME-LIBRARY-INDEX.md) — فهرس مكتبة الفريمات (10,261 فريم) بالمسارات والتصنيفات
+- [FRAMES-INDEX-archive.md](FRAMES-INDEX-archive.md) — نسخة الأرشيف الكاملة من الفهرس (1.3 ميجا)
+- [frames-manifest.sha256](frames-manifest.sha256) — بصمات الفريمات الخام
