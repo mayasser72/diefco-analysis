@@ -169,3 +169,7 @@ The orange explosion on screen is a **particle effect**, not a pre-rendered clip
   and from the on-screen fireball being larger than a unit's. Confirming it needs ABC decompilation.
 - No frame in the 10,261 shows a red silhouette on a building. The 49 `building*hit` clips are
   wired into buildingData but were never observed firing on screen.
+
+## Data release (2026-12-19)
+- Full analysis outputs are published as GitHub release assets: https://github.com/mayasser72/diefco-analysis/releases/tag/analysis-v1 — `facts.jsonl.gz.part01` + `facts.jsonl.gz.part02` (35,329,498 bytes together; unzip to a 474,537,144-byte `facts.jsonl`, sha256 `55bcd584974e01f23cf1a841b89491d46570609e3dee330af15cdcb584394f47`) and `passes.jsonl.gz.part01` (6,869,287 bytes; unzips to sha256 `899ccf9abc3402063f1d479ea0294b2ea576252556144d714ce568f8652a10c7`).
+- `frame_analysis.sqlite` (~620 MB) is **not** uploaded to the repo or the release: it is generated from `facts.jsonl` and `passes.jsonl` with `build_db.py`.
