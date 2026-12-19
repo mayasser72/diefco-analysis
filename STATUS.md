@@ -9,6 +9,7 @@
 | `analysis/frames-index.md` | ١٫٢ ميجا |
 | `analysis/frames-index.csv` | ١٫٢ ميجا |
 | `analysis/frames-stats.json` | ١ كيلو |
+| `reports/swf-ui-inspection-2026-12-18.md` | ٥ كيلو |
 
 ## لسه محلي ✗
 
@@ -18,7 +19,6 @@
 | `state-audit-report-*.md` | جرد الحالات: المعروض قصاد الحقيقي | — | يتاخد من مساحة الشغل اللي فيها الملف |
 | `validation-report-*.md` | تقرير التحقق | — | نفس الحاجة |
 | `explosion-report-*.md` | تقرير الانفجارات من الفريمات | — | نفس الحاجة |
-| `swf-ui-inspection-report-*.md` | فحص واجهة الـSWF | — | نفس الحاجة |
 | `REPORT-*.pdf` | تقارير PDF | — | نفس الحاجة |
 | ملفات CSV/JSON المشتقة | جداول وسيطة من التحليل | — | نفس الحاجة |
 
